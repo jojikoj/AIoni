@@ -277,6 +277,10 @@ def _slug_lines(name: str) -> set[str]:
 
 RETIRED_SLUGS = _slug_lines("retired_slugs.txt")
 
+# Google にだけ見せない記事（2026-11-29）。<meta name="googlebot" content="noindex, follow"> を付け、
+# sitemap から外す。ページ・署名・Bing はそのまま。基準はファイルの先頭に書いてある。
+GOOGLE_NOINDEX_SLUGS = _slug_lines("google_noindex_slugs.txt")
+
 # --- 記事の署名（2026-11-01 小嶋さん指示） ------------------------------------
 # 全記事の署名は「中島高次」（運営者＝株式会社TOE代表のペンネーム）。
 # front matter の author（既存は「AIの鬼 編集部」）はビルド時にこれで上書きする。

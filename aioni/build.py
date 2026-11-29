@@ -1290,6 +1290,10 @@ class Builder:
                             page_description=a.get("meta_desc")
                             or a.get("excerpt", ""))
             ctx["article"] = a
+            # 2026-11-29 Google にだけ見せない記事（config.GOOGLE_NOINDEX_SLUGS）。sitemap からも外す。
+            if a["slug"] in config.GOOGLE_NOINDEX_SLUGS:
+                ctx["googlebot_noindex"] = True
+                self.noindex_paths[lang].add(path)
             # SNSに貼られたときは、その記事の写真を出す。
             if a.get("hero"):
                 ctx["share_image"] = (

@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{# 2026-11-29 Google にだけ見せない記事は googlebot 名の noindex を足す（Bing など他の検索には出す） #}
+{% block robots %}{{ super() }}{% if googlebot_noindex %}
+  <meta name="googlebot" content="noindex, follow">{% endif %}{% endblock %}
 {% from "macros.html" import service_banner, article_card %}
 {# <title> は検索結果で切られる長さ（全角32字＋サイト名）に丸めたものを使う。
    h1・OGP は article.title の全文のまま（読者には省略せず見せる）。 #}
