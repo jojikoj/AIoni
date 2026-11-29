@@ -86,7 +86,11 @@ HERO_COPY = [
     "これがAIのリアル",
     "鬼の仕事、隠さず報告",
 ]
-HERO_SUB = ("Claude・ChatGPT・Grok・Perplexity・AI Overviews 等を実際に測った数字。"
+# 2026-11-29: 「Claude・ChatGPT・Grok・Perplexity・AI Overviews 等を実際に測った数字」と書いていたが、
+# 公開中の記事58本に Grok を扱った記事は0本、AI検索の実測記事（ai-search-measurement）も
+# 「実際に測定できたのはPerplexityだけ」「ChatGPT・AI Overviews は未測定」と書いている。
+# 測っていない名前を並べない。
+HERO_SUB = ("自社の業務でAIを実際に動かして測った数字。"
             "成果も失敗も、そのまま出す。")
 # スマホ幅（720px以下）だけ差し替えるサブコピー。
 # PC版はAI名を5つ並べるため縦3行になり、背景の鬼の顔と重なって読みにくい。
