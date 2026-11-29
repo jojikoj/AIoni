@@ -38,7 +38,7 @@ image_prompt: A small office manager reviewing a spreadsheet of costs on a lapto
 |---|---|---|---|
 | **Claude Pro**（Anthropic） | 月17ドル（200ドル一括） | 月20ドル | 個人向け |
 | **Claude Team**（Anthropic） | 1席あたり月20ドル | 1席あたり月25ドル | **2〜150人**。上位のPremium席は年間契約 月100ドル／月払い 月125ドル |
-| **Microsoft 365 Copilot** | 1人あたり月18ドル | — | 通常21ドルからの割引価格。ページ上では2026年9月30日までの提供と記載。Business Standard組み込みで月23.50ドル、Business Premium組み込みで月32ドル |
+| **Microsoft 365 Copilot** | 1人あたり月18ドル（2026年7月19日確認時点） | — | 2026年7月19日の確認時点で、通常21ドルからの割引価格として2026年9月30日までの提供と記載されていた。この期限は過ぎているため、現在の料金は公式ページで確認してください。Business Standard組み込みで月23.50ドル、Business Premium組み込みで月32ドル（いずれも2026年7月19日確認） |
 | **Gemini for Google Workspace** | 月1,600円（16%割引） | 1ユーザー月1,900円 | Business Standardプラン |
 
 出典：[claude.com/pricing](https://claude.com/pricing)／[microsoft.com Copilotプラン](https://www.microsoft.com/en-us/microsoft-365/copilot/pricing)／[workspace.google.com](https://workspace.google.com/solutions/ai/)
@@ -67,15 +67,15 @@ image_prompt: A small office manager reviewing a spreadsheet of costs on a lapto
 
 契約して終わりではなく、運用を続けるほど発生する費用もあります。API（システムから直接AIモデルを呼び出す仕組み）を使ってAIを社内システムに組み込む場合は、月額ライセンスとは別に、使った分だけ課金される従量課金が発生します。
 
-トークン（文章を分割した単位）100万件あたりの単価は、モデルによって10倍以上違います。Anthropic の公式料金ページ（**2026年7月30日確認**）では、以下のようになっています。
+トークン（文章を分割した単位）100万件あたりの単価は、モデルによって10倍以上違います。Anthropic の公式料金ページ（**2026年11月29日確認**）では、以下のようになっています。
 
 | モデル | 入力 100万トークン | 出力 100万トークン |
 |---|---|---|
 | Claude Haiku 4.5 | 1ドル | 5ドル |
-| Claude Sonnet 5 | 3ドル（2026年8月31日までは導入価格2ドル） | 15ドル（同10ドル） |
+| Claude Sonnet 5 | 2ドル | 10ドル |
 | Claude Opus 5 | 5ドル | 25ドル |
 
-出典：[Anthropic 公式モデル一覧](https://platform.claude.com/docs/en/about-claude/models/overview)
+出典：[Anthropic 公式モデル一覧](https://platform.claude.com/docs/en/about-claude/models/overview)／[Anthropic 公式料金ページ](https://platform.claude.com/docs/en/about-claude/pricing)
 
 OpenAI の公式料金ページ（[developers.openai.com/api/docs/pricing](https://developers.openai.com/api/docs/pricing)、2026年7月19日確認）でも同様にモデルごとの単価が公開されており、たとえば汎用モデルの一つは入力100万トークンあたり2.50ドル、出力100万トークンあたり15.00ドルといった価格帯です。
 
@@ -173,6 +173,7 @@ A. なりません。デジタル化・AI導入補助金2026の通常枠は補�
 ---
 **参考・出典**
 - Claude 公式料金ページ: https://claude.com/pricing （2026年7月30日確認）
+- Anthropic 公式料金ページ（API単価）: https://platform.claude.com/docs/en/about-claude/pricing （2026年11月29日確認）
 - Anthropic 公式モデル一覧（API単価）: https://platform.claude.com/docs/en/about-claude/models/overview （2026年7月30日確認）
 - Microsoft 365 Copilot 公式料金ページ: https://www.microsoft.com/en-us/microsoft-365/copilot/pricing （2026年7月19日確認）
 - Google Workspace（Gemini）公式ページ: https://workspace.google.com/solutions/ai/ （2026年7月19日確認）
