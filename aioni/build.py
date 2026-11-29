@@ -1763,6 +1763,11 @@ class Builder:
 
         # 404
         ctx = self._ctx(config.DEFAULT_LANG, depth=0, active="", path="404")
+        # 404.html は /articles/<消した記事>/ など任意の深さのURLで返る。depth=0 の相対パス
+        # （static/css/style.css・jissen/）のままだと、深いURLでは存在しない階層を指して
+        # CSS もメニューも効かない素の HTML になっていた（2026-11-29 監査・消した記事229URL）。
+        # 読み込み・ナビ・ロゴのリンクをサイト絶対パス（/static/...・/jissen/）にする。
+        ctx.update(rel="/", asset="/", home_url="/")
         four04 = self.env.from_string(_FOUR04_TPL).render(**ctx)
         (config.DIST_DIR / "404.html").write_text(four04, encoding="utf-8")
         # 旧URLの転送
