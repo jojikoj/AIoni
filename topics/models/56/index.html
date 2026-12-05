@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>新モデル · AIの鬼</title>
+  <meta name="description" content="ChatGPT・Claude・Gemini・Llama など、新しいAIモデルの発表とアップデートを集めています。性能の比較、扱えるデータの種類、公開されている重みの有無など、導入を検討するときに要る情報を毎日更新します。">
+  <link rel="canonical" href="https://ai-oni.com/topics/models/56/">
+  <!-- Alternate languages -->
+  <link rel="alternate" hreflang="ja" href="https://ai-oni.com/topics/models/56/">
+<meta name="robots" content="noindex, follow">  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIの鬼">
+  <meta property="og:title" content="新モデル · AIの鬼">
+  <meta property="og:description" content="ChatGPT・Claude・Gemini・Llama など、新しいAIモデルの発表とアップデートを集めています。性能の比較、扱えるデータの種類、公開されている重みの有無など、導入を検討するときに要る情報を毎日更新します。">
+  <meta property="og:url" content="https://ai-oni.com/topics/models/56/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://ai-oni.com/static/img/oni-identity.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-oni.com/static/img/oni-identity.jpg">
+  <meta name="twitter:title" content="新モデル · AIの鬼">
+  <meta name="twitter:description" content="ChatGPT・Claude・Gemini・Llama など、新しいAIモデルの発表とアップデートを集めています。性能の比較、扱えるデータの種類、公開されている重みの有無など、導入を検討するときに要る情報を毎日更新します。">
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="AIの鬼"
+        href="https://ai-oni.com/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ai-oni.com/#organization","name":"AIの鬼","alternateName":["AIoni","AI-ONI"],"url":"https://ai-oni.com/","description":"株式会社TOEが自社の業務でAIを動かした記録と、ChatGPT・Perplexity・AI Overviews を実際に測った結果を公開する、中小企業のためのAI実践・実測ラボ。うまくいった話も失敗も、数字のまま。最新の研究・調査は中小企業向けに読み解き、国内外のニュースも選別して届けます。経営者・情報システム担当向け。","logo":{"@type":"ImageObject","url":"https://ai-oni.com/static/img/oni-identity.jpg"},"parentOrganization":{"@type":"Organization","name":"株式会社TOE","url":"https://gtoe.info/"},"publishingPrinciples":"https://ai-oni.com/about/","ownershipFundingInfo":"https://ai-oni.com/about/","sameAs":["https://gtoe.info/","https://note.com/jojinja"],"address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"福岡県","streetAddress":"〒810-0004 福岡県福岡市中央区渡辺通1丁目9-3 1丁目ビル203号"}},{"@type":"WebSite","@id":"https://ai-oni.com/#website","url":"https://ai-oni.com/","name":"AIの鬼","alternateName":["AIoni","AI-ONI"],"description":"株式会社TOEが自社の業務でAIを動かした記録と、ChatGPT・Perplexity・AI Overviews を実際に測った結果を公開する、中小企業のためのAI実践・実測ラボ。うまくいった話も失敗も、数字のまま。最新の研究・調査は中小企業向けに読み解き、国内外のニュースも選別して届けます。経営者・情報システム担当向け。","inLanguage":"ja-JP","publisher":{"@id":"https://ai-oni.com/#organization"},"about":[{"@type":"Thing","name":"Artificial intelligence","sameAs":"https://www.wikidata.org/wiki/Q11660"},{"@type":"Thing","name":"Machine learning","sameAs":"https://www.wikidata.org/wiki/Q2539"},{"@type":"Thing","name":"Large language model","sameAs":"https://www.wikidata.org/wiki/Q115033245"},{"@type":"Thing","name":"Generative artificial intelligence","sameAs":"https://www.wikidata.org/wiki/Q117222789"},{"@type":"Thing","name":"Deep learning","sameAs":"https://www.wikidata.org/wiki/Q197536"}],"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ai-oni.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://ai-oni.com/"},{"@type":"ListItem","position":2,"name":"新モデル","item":"https://ai-oni.com/topics/models/"}]},{"@type":"ItemList","name":"AIニュース","numberOfItems":30,"itemListElement":[{"@type":"ListItem","position":1,"name":"人間は文章を書くな。論理を書け。","url":"https://zenn.dev/genf740/articles/3b2c9702-a775-8128-b6fc-ed7d5ce82914"},{"@type":"ListItem","position":2,"name":"Claude Code のモデル切替設定、実は思ってた仕様と違った","url":"https://qiita.com/y104autumn/items/9fe3baf9fe7b7d313006"},{"@type":"ListItem","position":3,"name":"AIエージェント設計完全ガイド④-Claude Codeで実践するDynamic Workflows","url":"https://qiita.com/miyaguchi_kioku/items/c8a026693719f7d9bdf3"},{"@type":"ListItem","position":4,"name":"Claude Code autoモード設定完全版——分類器は残し、Bash書き込みだけ外す","url":"https://zenn.dev/hiroki_dev_hack/books/d86948b19e9dac"},{"@type":"ListItem","position":5,"name":"【試し読み】LangChain × AI実践入門 — Pythonで構築するAIアプリケーション","url":"https://zenn.dev/yukihayama/articles/preview-langchain-guide"},{"@type":"ListItem","position":6,"name":"How Higgsfield turns simple ideas into cinematic social videos","url":"https://openai.com/index/higgsfield"},{"@type":"ListItem","position":7,"name":"Meta now lets AI agents handle the boring parts of WhatsApp Business setup","url":"https://techcrunch.com/2026/09/15/meta-now-lets-ai-agents-handle-the-boring-parts-of-whatsapp-business-setup/"},{"@type":"ListItem","position":8,"name":"キユーピー、AIで工場シミュレーションモデルの開発工数を8割削減 3つの壁をどう乗り越えた？","url":"https://atmarkit.itmedia.co.jp/ait/articles/2609/22/news009.html"},{"@type":"ListItem","position":9,"name":"山﨑賢人がユーグリーン新アンバサダーに就任！ 新CMと「UGREEN AI NAS」を披露","url":"https://ascii.jp/elem/000/004/434/4434328/?rss"},{"@type":"ListItem","position":10,"name":"ゼロから始める Claude Code","url":"https://zenn.dev/mika_and_coco/books/claude-code-from-zero"},{"@type":"ListItem","position":11,"name":"Uravation代表 佐藤傑、2024年からの公開登壇55回の実績一覧ページを公開。自社主催講座の受講後満足度96.2%などの数値、生成AI・Claude Codeの講演テーマ、登壇予定6件を掲載","url":"https://ascii.jp/elem/000/004/436/4436567/?rss"},{"@type":"ListItem","position":12,"name":"Anthropic details distillation campaigns from Alibaba, Moonshot AI, and DeepSeek","url":"https://techcrunch.com/2026/09/10/anthropic-details-distillation-campaigns-from-alibaba-moonshot-ai-and-deepseek/"},{"@type":"ListItem","position":13,"name":"CodingのHarness、まずはSuperpowersで十分かもしれない","url":"https://zenn.dev/nowly/articles/a0089957f172ef"},{"@type":"ListItem","position":14,"name":"脱メインフレーム、7割超が失敗 背景に「生成AIへの過信」 2026年度上半期システム刷新記事ランキング","url":"https://www.itmedia.co.jp/enterprise/articles/2609/22/news018.html"},{"@type":"ListItem","position":15,"name":"A new kind of AI model from a ChatGPT inventor is thrilling developers","url":"https://techcrunch.com/2026/09/18/a-new-kind-of-ai-model-from-a-chatgpt-inventor-is-thrilling-developers/"},{"@type":"ListItem","position":16,"name":"LangChainからCursorまで、AI開発のデータ基盤をOceanBaseに集約する","url":"https://zenn.dev/objp/articles/0f254ca74a7ee7"},{"@type":"ListItem","position":17,"name":"AIへの指示書を、現場の標準作業手順書として書き直した","url":"https://zenn.dev/handa_lab/articles/02-instruction-as-sop"},{"@type":"ListItem","position":18,"name":"Claude Codeを性善説で運用するのをやめた ── exit 2で止める機械ゲート、5つの実装パターン","url":"https://zenn.dev/shotakada/articles/claude-code-hook-gates"},{"@type":"ListItem","position":19,"name":"Of course the ChatGPT dog cancer vaccine spawned a startup","url":"https://www.theverge.com/ai-artificial-intelligence/978671/ai-cured-dog-cancer-mrna-vaccine-startup-gamgee"},{"@type":"ListItem","position":20,"name":"最近、論文の記事を見なくなったので実際に調べてみた","url":"https://zenn.dev/boku_yaji/articles/ecd0b11bebb631"},{"@type":"ListItem","position":21,"name":"Meta Muse Glimmer 30Bを自分の実務4タスクで実測した記録(失敗込み)","url":"https://zenn.dev/acropapa330/articles/muse_glimmer_4task_eval"},{"@type":"ListItem","position":22,"name":"Google DeepMind、90億通りの全塩基変異の影響を予測した「AlphaGenome Atlas」 学術向けに無償提供","url":"https://www.itmedia.co.jp/news/article/2609/09/2000001296/"},{"@type":"ListItem","position":23,"name":"Claude Code hooksに挿す4本の確認スクリプト入門","url":"https://zenn.dev/jayworksai/articles/0d0df924828adf"},{"@type":"ListItem","position":24,"name":"鬼編集者を敵対レビュー＆ループで回して、AIにSF小説を書かせてみた","url":"https://zenn.dev/karamage/articles/16a8290e8378a4"},{"@type":"ListItem","position":25,"name":"【第16回】同じことを二度調べさせるな。Hermes Agentは作業履歴からセカンドブレインを作る","url":"https://zenn.dev/sora_biz/articles/hermes-vps-16-secondbrain"},{"@type":"ListItem","position":26,"name":"Claude Codeのモデル切り替えで書き直しが急増する理由","url":"https://zenn.dev/sunsun_eng/articles/claude-code-model-switch-rewrite"},{"@type":"ListItem","position":27,"name":"誰もやってないベンチマークとAPI非依存におけるアプリ内アストラの挙動報告","url":"https://zenn.dev/git_dungeon/articles/astra-app-benchmark"},{"@type":"ListItem","position":28,"name":"Codex における GPT-5.6 Sol トークンの使われ方","url":"https://zenn.dev/yohjisakamoto/articles/c21bea84f142db"},{"@type":"ListItem","position":29,"name":"Intuit and OpenAI join forces on new AI-powered experiences","url":"https://openai.com/index/intuit-partnership"},{"@type":"ListItem","position":30,"name":"AIエージェント15体で事業を回すために、記憶と人格を分離した — nenrin を公開しました","url":"https://zenn.dev/edhiblemeer/articles/67b7496375661e"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
+        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap">
+  </noscript>
+  <link rel="icon" href="../../../static/img/favicon.svg?v=61a63edb" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/style.css?v=61a63edb">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SNQPGVMWWW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* 社内からのアクセスに印を付ける。
+       GA4 の「内部トラフィックの定義」は除外したいIPを直接書く作りで、事務所の回線が
+       動的IPのため、ルーターが再起動するたびに黙って壊れる（2026-08-16 に実際に壊れ、
+       14.12.28.195 → 110.133.36.96 に変わったあと自分たちのアクセスが数字に混ざった）。
+       IPではなくブラウザ側に印を持たせれば、回線が変わっても壊れない。
+         印を付ける: 末尾に ?internal=1 を付けて一度開く
+         印を消す  : 末尾に ?internal=0 を付けて開く
+       印が付いたブラウザは traffic_type=internal を送るので、GA4 側の
+       「内部トラフィックを除外」フィルタがそのまま効く（フィルタは有効にしておくこと）。 */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('internal')) {
+          if (q.get('internal') === '0') localStorage.removeItem('toe-internal');
+          else localStorage.setItem('toe-internal', '1');
+        }
+        if (localStorage.getItem('toe-internal') === '1') {
+          gtag('set', { traffic_type: 'internal' });
+        }
+      } catch (e) {}
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-SNQPGVMWWW');
+  </script>
+  <!-- Language routing: Japanese browsers get /, everyone else gets /en/.
+       Runs before paint to avoid a flash. A manual choice always wins. -->
+  <script>
+  (function () {
+    try {
+      if (localStorage.getItem("aioni-lang")) return;        // 手動選択を尊重
+      if (sessionStorage.getItem("aioni-redirected")) return; // 1セッション1回だけ
+      var cur = "ja";
+      var nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      var want = nav.indexOf("ja") === 0 ? "ja" : "en";
+      if (want === cur) return;
+      var target = want === "ja" ? "https://ai-oni.com/topics/models/56/" : "";
+      if (!target) return;
+      sessionStorage.setItem("aioni-redirected", "1");
+      location.replace(target);
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body data-lang="ja">
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="side-brand" href="../../../">
+      <span class="side-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="40" height="40" fill="none"><path d="M8 7.5 L8 3.5 L11.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 7.5 L24 3.5 L20.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="5.5" y="7.5" width="21" height="21" rx="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M11.5 18.5 L15 22 L21 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="side-name">AIの鬼</span>
+      <span class="side-tag">AI実践・実測ラボ</span>
+    </a>
+
+    <form class="side-search" action="../../../search/" method="get" role="search">
+      <input type="search" name="q" placeholder="記事を検索"
+             aria-label="検索">
+    </form>
+
+    <nav class="side-nav">
+      <a href="../../../" class="">ホーム</a>
+
+      <span class="side-navhead">実践</span>
+      <a href="../../../jissen/" class="">AI実践室</a>
+      <a href="../../../aeo/" class="">AEO対策室</a>
+      <a href="../../../shippai/" class="">失敗の鬼</a>
+      <a href="../../../shigoto/" class="">AI仕事術</a>
+      <a href="../../../weekly/" class="">今週のAI</a>
+      <a href="../../../naka/" class="">中の鬼</a>
+
+      <span class="side-navhead">資料</span>
+      <a href="../../../news/" class="">ニュース</a>
+      <a href="../../../papers/" class="">研究動向</a>
+
+      <span class="side-navsep"></span>
+      <a href="../../../check/" class="">AI検索チェック</a>
+      <a href="../../../contact/" class="cta ">お問い合わせ</a>
+    </nav>
+
+  </aside>
+
+  <div class="main-col">
+    <header class="mobile-bar">
+      <a class="mb-brand" href="../../../">AIの鬼</a>
+      <button class="nav-toggle" aria-label="menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>新モデル</h1>
+    <p class="page-sub">新しいAIモデルの発表・性能・アップデート</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="filter-bar">
+      <a class="chip on" href="../../models/">#新モデル</a>
+      <a class="chip " href="../../tools/">#業務ツール</a>
+      <a class="chip " href="../../dev/">#開発・実装</a>
+      <a class="chip " href="../../business/">#企業動向</a>
+      <a class="chip " href="../../policy/">#規制・法制度</a>
+      <a class="chip " href="../../research/">#研究動向</a>
+      <a class="chip " href="../../infra/">#半導体・インフラ</a>
+      <a class="chip " href="../../japan/">#国内動向</a>
+    </div>
+    <div class="tile-grid">
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/genf740/articles/3b2c9702-a775-8128-b6fc-ed7d5ce82914" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-01.svg"
+         alt="人間は文章を書くな。論理を書け。（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/genf740/articles/3b2c9702-a775-8128-b6fc-ed7d5ce82914" target="_blank" rel="noopener">人間は文章を書くな。論理を書け。</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-05T00:01:31+00:00">2026.08.05</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://qiita.com/y104autumn/items/9fe3baf9fe7b7d313006" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-12.svg"
+         alt="Claude Code のモデル切替設定、実は思ってた仕様と違った（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://qiita.com/y104autumn/items/9fe3baf9fe7b7d313006" target="_blank" rel="noopener">Claude Code のモデル切替設定、実は思ってた仕様と違った</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-25T19:03:18+00:00">2026.08.25</time>    </div>
+    <div class="tile-src">
+      <span class="src">Qiita AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://qiita.com/miyaguchi_kioku/items/c8a026693719f7d9bdf3" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-dev-07.svg"
+         alt="AIエージェント設計完全ガイド④-Claude Codeで実践するDynamic Workflows（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://qiita.com/miyaguchi_kioku/items/c8a026693719f7d9bdf3" target="_blank" rel="noopener">AIエージェント設計完全ガイド④-Claude Codeで実践するDynamic Workflows</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#開発・実装</span><time datetime="2026-07-23T19:57:56+00:00">2026.07.23</time>    </div>
+    <div class="tile-src">
+      <span class="src">Qiita AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/hiroki_dev_hack/books/d86948b19e9dac" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-04.svg"
+         alt="Claude Code autoモード設定完全版——分類器は残し、Bash書き込みだけ外す（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/hiroki_dev_hack/books/d86948b19e9dac" target="_blank" rel="noopener">Claude Code autoモード設定完全版——分類器は残し、Bash書き込みだけ外す</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-05T13:36:31+00:00">2026.09.05</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/yukihayama/articles/preview-langchain-guide" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-02.svg"
+         alt="【試し読み】LangChain × AI実践入門 — Pythonで構築するAIアプリケーション（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/yukihayama/articles/preview-langchain-guide" target="_blank" rel="noopener">【試し読み】LangChain × AI実践入門 — Pythonで構築するAIアプリケーション</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-03T01:01:45+00:00">2026.09.03</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://openai.com/index/higgsfield" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-00.svg"
+         alt="Higgsfield、シンプルな入力からシネマティック動画を自動生成（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://openai.com/index/higgsfield" target="_blank" rel="noopener">Higgsfield、シンプルな入力からシネマティック動画を自動生成</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-01-21T10:00:00+00:00">2026.01.21</time>    </div>
+    <div class="tile-src">
+      <span class="src">OpenAI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://techcrunch.com/2026/09/15/meta-now-lets-ai-agents-handle-the-boring-parts-of-whatsapp-business-setup/" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-02.svg"
+         alt="MetaがWhatsApp BusinessセットアップをAI自動化（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://techcrunch.com/2026/09/15/meta-now-lets-ai-agents-handle-the-boring-parts-of-whatsapp-business-setup/" target="_blank" rel="noopener">MetaがWhatsApp BusinessセットアップをAI自動化</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-15T20:12:53+00:00">2026.09.15</time>    </div>
+    <div class="tile-src">
+      <span class="src">TechCrunch AI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://atmarkit.itmedia.co.jp/ait/articles/2609/22/news009.html" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-dev-09.svg"
+         alt="キユーピー、AIで工場シミュレーションモデルの開発工数を8割削減 3つの壁をどう乗り越えた？（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://atmarkit.itmedia.co.jp/ait/articles/2609/22/news009.html" target="_blank" rel="noopener">キユーピー、AIで工場シミュレーションモデルの開発工数を8割削減 3つの壁をどう乗り越えた？</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#開発・実装</span><time datetime="2026-09-21T23:00:00+00:00">2026.09.21</time>    </div>
+    <div class="tile-src">
+      <span class="src">ITmedia AI+</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://ascii.jp/elem/000/004/434/4434328/?rss" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-14.svg"
+         alt="山﨑賢人がユーグリーン新アンバサダーに就任！ 新CMと「UGREEN AI NAS」を披露（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://ascii.jp/elem/000/004/434/4434328/?rss" target="_blank" rel="noopener">山﨑賢人がユーグリーン新アンバサダーに就任！ 新CMと「UGREEN AI NAS」を披露</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-11T09:30:00+00:00">2026.09.11</time>    </div>
+    <div class="tile-src">
+      <span class="src">ASCII.jp</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/mika_and_coco/books/claude-code-from-zero" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-tools-05.svg"
+         alt="ゼロから始める Claude Code（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/mika_and_coco/books/claude-code-from-zero" target="_blank" rel="noopener">ゼロから始める Claude Code</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#業務ツール</span><time datetime="2026-09-12T01:21:27+00:00">2026.09.12</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://ascii.jp/elem/000/004/436/4436567/?rss" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-06.svg"
+         alt="Uravation代表 佐藤傑、2024年からの公開登壇55回の実績一覧ページを公開。自社主催講座の受講後満足度96.2%などの数値、生成AI・Claude Codeの講演テーマ、登壇予定6件を掲載（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://ascii.jp/elem/000/004/436/4436567/?rss" target="_blank" rel="noopener">Uravation代表 佐藤傑、2024年からの公開登壇55回の実績一覧ページを公開。自社主催講座の受講後満足度96.2%などの数値、生成AI・Claude Codeの講演テーマ、登壇予定6件を掲載</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-21T02:37:25+00:00">2026.09.21</time>    </div>
+    <div class="tile-src">
+      <span class="src">ASCII.jp</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://techcrunch.com/2026/09/10/anthropic-details-distillation-campaigns-from-alibaba-moonshot-ai-and-deepseek/" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-07.svg"
+         alt="Anthropic、蒸留キャンペーンでAlibaba・Moonshot AI・DeepSeekを報告（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://techcrunch.com/2026/09/10/anthropic-details-distillation-campaigns-from-alibaba-moonshot-ai-and-deepseek/" target="_blank" rel="noopener">Anthropic、蒸留キャンペーンでAlibaba・Moonshot AI・DeepSeekを報告</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-10T20:57:30+00:00">2026.09.10</time>    </div>
+    <div class="tile-src">
+      <span class="src">TechCrunch AI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/nowly/articles/a0089957f172ef" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-dev-07.svg"
+         alt="CodingのHarness、まずはSuperpowersで十分かもしれない（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/nowly/articles/a0089957f172ef" target="_blank" rel="noopener">CodingのHarness、まずはSuperpowersで十分かもしれない</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#開発・実装</span><time datetime="2026-09-12T01:07:10+00:00">2026.09.12</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://www.itmedia.co.jp/enterprise/articles/2609/22/news018.html" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-04.svg"
+         alt="脱メインフレーム、7割超が失敗 背景に「生成AIへの過信」 2026年度上半期システム刷新記事ランキング（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://www.itmedia.co.jp/enterprise/articles/2609/22/news018.html" target="_blank" rel="noopener">脱メインフレーム、7割超が失敗 背景に「生成AIへの過信」 2026年度上半期システム刷新記事ランキング</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-21T23:00:00+00:00">2026.09.21</time>    </div>
+    <div class="tile-src">
+      <span class="src">ITmedia AI+</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://techcrunch.com/2026/09/18/a-new-kind-of-ai-model-from-a-chatgpt-inventor-is-thrilling-developers/" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-02.svg"
+         alt="ChatGPT発明者による新型AIモデル、開発者が熱視線（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://techcrunch.com/2026/09/18/a-new-kind-of-ai-model-from-a-chatgpt-inventor-is-thrilling-developers/" target="_blank" rel="noopener">ChatGPT発明者による新型AIモデル、開発者が熱視線</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-18T18:49:30+00:00">2026.09.18</time>    </div>
+    <div class="tile-src">
+      <span class="src">TechCrunch AI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/objp/articles/0f254ca74a7ee7" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-dev-09.svg"
+         alt="LangChainからCursorまで、AI開発のデータ基盤をOceanBaseに集約する（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/objp/articles/0f254ca74a7ee7" target="_blank" rel="noopener">LangChainからCursorまで、AI開発のデータ基盤をOceanBaseに集約する</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#開発・実装</span><time datetime="2026-08-24T02:57:52+00:00">2026.08.24</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/handa_lab/articles/02-instruction-as-sop" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-02.svg"
+         alt="AIへの指示書を、現場の標準作業手順書として書き直した（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/handa_lab/articles/02-instruction-as-sop" target="_blank" rel="noopener">AIへの指示書を、現場の標準作業手順書として書き直した</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-22T10:53:27+00:00">2026.08.22</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/shotakada/articles/claude-code-hook-gates" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-14.svg"
+         alt="Claude Codeを性善説で運用するのをやめた ── exit 2で止める機械ゲート、5つの実装パターン（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/shotakada/articles/claude-code-hook-gates" target="_blank" rel="noopener">Claude Codeを性善説で運用するのをやめた ── exit 2で止める機械ゲート、5つの実装パターン</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-05T00:00:12+00:00">2026.08.05</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://www.theverge.com/ai-artificial-intelligence/978671/ai-cured-dog-cancer-mrna-vaccine-startup-gamgee" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-05.svg"
+         alt="ChatGPT活用の犬のがんワクチン開発者、スタートアップ立ち上げ（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://www.theverge.com/ai-artificial-intelligence/978671/ai-cured-dog-cancer-mrna-vaccine-startup-gamgee" target="_blank" rel="noopener">ChatGPT活用の犬のがんワクチン開発者、スタートアップ立ち上げ</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-12T12:09:34+00:00">2026.08.12</time>    </div>
+    <div class="tile-src">
+      <span class="src">The Verge AI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/boku_yaji/articles/ecd0b11bebb631" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-06.svg"
+         alt="最近、論文の記事を見なくなったので実際に調べてみた（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/boku_yaji/articles/ecd0b11bebb631" target="_blank" rel="noopener">最近、論文の記事を見なくなったので実際に調べてみた</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-03T00:55:00+00:00">2026.09.03</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/acropapa330/articles/muse_glimmer_4task_eval" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-00.svg"
+         alt="Meta Muse Glimmer 30Bを自分の実務4タスクで実測した記録(失敗込み)（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/acropapa330/articles/muse_glimmer_4task_eval" target="_blank" rel="noopener">Meta Muse Glimmer 30Bを自分の実務4タスクで実測した記録(失敗込み)</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-15T23:02:10+00:00">2026.08.15</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://www.itmedia.co.jp/news/article/2609/09/2000001296/" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-03.svg"
+         alt="Google DeepMind、90億通りの全塩基変異の影響を予測した「AlphaGenome Atlas」 学術向けに無償提供（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://www.itmedia.co.jp/news/article/2609/09/2000001296/" target="_blank" rel="noopener">Google DeepMind、90億通りの全塩基変異の影響を予測した「AlphaGenome Atlas」 学術向けに無償提供</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-08T23:13:49+00:00">2026.09.08</time>    </div>
+    <div class="tile-src">
+      <span class="src">ITmedia AI+</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/jayworksai/articles/0d0df924828adf" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-13.svg"
+         alt="Claude Code hooksに挿す4本の確認スクリプト入門（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/jayworksai/articles/0d0df924828adf" target="_blank" rel="noopener">Claude Code hooksに挿す4本の確認スクリプト入門</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-10T03:30:05+00:00">2026.09.10</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/karamage/articles/16a8290e8378a4" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-02.svg"
+         alt="鬼編集者を敵対レビュー＆ループで回して、AIにSF小説を書かせてみた（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/karamage/articles/16a8290e8378a4" target="_blank" rel="noopener">鬼編集者を敵対レビュー＆ループで回して、AIにSF小説を書かせてみた</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-23T10:53:29+00:00">2026.08.23</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/sora_biz/articles/hermes-vps-16-secondbrain" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-07.svg"
+         alt="【第16回】同じことを二度調べさせるな。Hermes Agentは作業履歴からセカンドブレインを作る（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/sora_biz/articles/hermes-vps-16-secondbrain" target="_blank" rel="noopener">【第16回】同じことを二度調べさせるな。Hermes Agentは作業履歴からセカンドブレインを作る</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-11T11:18:22+00:00">2026.08.11</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/sunsun_eng/articles/claude-code-model-switch-rewrite" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-11.svg"
+         alt="Claude Codeのモデル切り替えで書き直しが急増する理由（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/sunsun_eng/articles/claude-code-model-switch-rewrite" target="_blank" rel="noopener">Claude Codeのモデル切り替えで書き直しが急増する理由</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-06T11:40:25+00:00">2026.09.06</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/git_dungeon/articles/astra-app-benchmark" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-12.svg"
+         alt="誰もやってないベンチマークとAPI非依存におけるアプリ内アストラの挙動報告（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/git_dungeon/articles/astra-app-benchmark" target="_blank" rel="noopener">誰もやってないベンチマークとAPI非依存におけるアプリ内アストラの挙動報告</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-09-05T02:54:54+00:00">2026.09.05</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/yohjisakamoto/articles/c21bea84f142db" target="_blank" rel="noopener">
+    <img src="https://res.cloudinary.com/zenn/image/upload/s--yazms-oz--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Codex%2520%25E3%2581%25AB%25E3%2581%258A%25E3%2581%2591%25E3%2582%258B%2520GPT-5.6%2520Sol%2520%25E3%2583%2588%25E3%2583%25BC%25E3%2582%25AF%25E3%2583%25B3%25E3%2581%25AE%25E4%25BD%25BF%25E3%2582%258F%25E3%2582%258C%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Yohji%2520Sakamoto%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSnJQWEpqUFdkQzAzU1FZaEstYVd0SG9XQzY5SWFMNGEyeUcyTHBKX2VkTzBaT3FOST1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="Codex における GPT-5.6 Sol トークンの使われ方（画像: Zenn AI）" loading="lazy" referrerpolicy="no-referrer"
+         onerror="this.closest('.tile-media').classList.add('no-img')">
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/yohjisakamoto/articles/c21bea84f142db" target="_blank" rel="noopener">Codex における GPT-5.6 Sol トークンの使われ方</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-07-21T18:46:00+00:00">2026.07.21</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://openai.com/index/intuit-partnership" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-11.svg"
+         alt="IntuitとOpenAIが提携、新たなAI体験を共同開発（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://openai.com/index/intuit-partnership" target="_blank" rel="noopener">IntuitとOpenAIが提携、新たなAI体験を共同開発</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2025-11-18T05:00:00+00:00">2025.11.18</time>    </div>
+    <div class="tile-src">
+      <span class="src">OpenAI</span>
+<span class="mt-mark">自動翻訳</span>    </div>
+  </div>
+</article>
+<article class="news-tile">
+  <a class="tile-media" href="https://zenn.dev/edhiblemeer/articles/67b7496375661e" target="_blank" rel="noopener">
+    <img src="../../../../static/img/news-models-15.svg"
+         alt="AIエージェント15体で事業を回すために、記憶と人格を分離した — nenrin を公開しました（内容を表す図ではないイメージ画像）" loading="lazy">
+    <span class="stock-mark">イメージ</span>
+  </a>
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="https://zenn.dev/edhiblemeer/articles/67b7496375661e" target="_blank" rel="noopener">AIエージェント15体で事業を回すために、記憶と人格を分離した — nenrin を公開しました</a></h3>
+    <div class="tile-meta">
+<span class="tag-hash">#新モデル</span><time datetime="2026-08-13T13:20:50+00:00">2026.08.13</time>    </div>
+    <div class="tile-src">
+      <span class="src">Zenn AI</span>
+    </div>
+  </div>
+</article>
+    </div>
+    <nav class="pager" aria-label="pagination">
+<a class="pager-btn" href="../55/" rel="prev">← 前へ</a>
+  <span class="pager-nums">
+<a class="pager-num" href="../">1</a><span class="pager-gap">…</span>
+<a class="pager-num" href="../54/">54</a><a class="pager-num" href="../55/">55</a><span class="pager-num on" aria-current="page">56</span>
+<a class="pager-num" href="../57/">57</a><a class="pager-num" href="../58/">58</a><span class="pager-gap">…</span>
+<a class="pager-num" href="../112/">112</a>  </span>
+<a class="pager-btn" href="../57/" rel="next">次へ →</a>
+</nav>
+
+  </div>
+</section>
+    </main>
+
+    <section class="block block-tint block-cta">
+  <div class="sec-head">
+    <span class="sec-ja">御社でもAIを使ってみませんか</span>
+  </div>
+
+  <a class="svc-main" href="../../../contact/">
+    <span class="svc-main-body">
+      <span class="svc-eyebrow">まずはここから</span>
+      <span class="svc-title">御社でもAIを使ってみませんか？</span>
+      <span class="svc-desc">
+        御社の実際の業務を題材に、AIで何ができるかを一緒に考えます。
+        「ChatGPTの使い方」を教えるだけの研修ではありません。
+      </span>
+    </span>
+    <span class="svc-main-cta">AI研修・AI活用相談 →</span>
+  </a>
+
+  <div class="svc-sub">
+    <a class="svc-card" href="../../../contact/">
+      <span class="svc-card-title">AI検索で自社がどう見えるか知りたい</span>
+      <span class="svc-card-desc">
+        ChatGPTやPerplexityで自社が言及されるかを実際に測ります。
+        引用を約束するものではなく、まず現状を測るサービスです。
+      </span>
+      <span class="card-link">AI検索可視性診断 →</span>
+    </a>
+    <a class="svc-card" href="../../../contact/">
+      <span class="svc-card-title">Webサイトを改善したい</span>
+      <span class="svc-card-desc">
+        測った結果、サイト側に原因があった場合の改善まで対応します。
+        Web制作25年・1000案件の実績があります。
+      </span>
+      <span class="card-link">SEO・Webサイト改善 →</span>
+    </a>
+  </div>
+</section>
+
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="side-name">AIの鬼</div>
+          <p class="footer-tagline">AI実践・実測ラボ</p>
+          <p class="footer-desc">AIを自分で動かし、自分で測る。株式会社TOEの実践・実測ラボ。運用中にAI APIを使わず、無料の公開データのみで動きます。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">実践</h3>
+          <a href="../../../jissen/">AI実践室</a>
+          <a href="../../../aeo/">AEO対策室</a>
+          <a href="../../../shippai/">失敗の鬼</a>
+          <a href="../../../shigoto/">AI仕事術</a>
+          <a href="../../../weekly/">今週のAI</a>
+          <a href="../../../naka/">中の鬼</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">資料</h3>
+          <a href="../../../news/">ニュース</a>
+          <a href="../../../papers/">研究動向</a>
+          <a href="../../../topics/models/">トピック</a>
+          <a href="../../../search/">検索</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">運営・その他</h3>
+          <a href="../../../about/">運営会社</a>
+          <a href="../../../faq/">よくある質問</a>
+          <a href="../../../advertise/">広告掲載</a>
+<a href="../../../check/">AI検索チェック</a>          <a href="../../../contact/">お問い合わせ</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">運営メディア</h3>
+          <a href="https://gtoe.info/" rel="noopener" target="_blank">株式会社TOE</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">データ提供</h3>
+          <a href="https://rss.itmedia.co.jp/rss/2.0/aiplus.xml" rel="noopener" target="_blank">ITmedia AI+</a>
+          <a href="https://openai.com/news/" rel="noopener" target="_blank">OpenAI</a>
+          <a href="https://deepmind.google/" rel="noopener" target="_blank">Google DeepMind</a>
+          <a href="https://huggingface.co/blog" rel="noopener" target="_blank">Hugging Face</a>
+          <a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AIの鬼</span>
+        <span class="footer-updated">更新: 2026-12-05 09:55 UTC</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../../../static/js/main.js?v=61a63edb" defer></script>
+</body>
+</html>
