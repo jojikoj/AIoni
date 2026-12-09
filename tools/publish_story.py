@@ -100,6 +100,7 @@ STYLE = """\
   ※お客さんが特定されないよう、やり取りや数字などの細部は変えて書いている。
 - 文字数は決めない。段落を消して読者が失うものが無ければ、その段落は要らない。だいたい2000〜3500字。
 - 次の言い方を使わない: 「いかがでしたか」「と言えるでしょう」「本記事では」「重要です」「結論から」「解説します」「見ていきましょう」「昨今」「不可欠」。
+- 記号の「〜」はどこにも使わない（題名や説明文も）。数の幅は「5から6」のように言葉で書く。
   「〜ではなく〜」の対句、「〜でもあり〜でもある」、太字の連発、「まず」「次に」「最後に」の機械的な並べ方も避ける。
 - 他社・製品の批判をしない。自分の失敗として書く。
 """
@@ -291,7 +292,9 @@ def ask(prompt: str, timeout: int = 1200) -> str:
         ["claude", "-p", "--model", MODEL, "--tools", "", "--setting-sources", "project,local"],
         input=prompt, capture_output=True, text=True, timeout=timeout, cwd=str(NEUTRAL_CWD))
     if r.returncode != 0:
-        raise RuntimeError(f"claude が失敗（rc={r.returncode}）: {r.stderr.strip()[:300]}")
+        # 利用上限などの理由は stdout に出て stderr が空のことがあるので、両方残す
+        raise RuntimeError(f"claude が失敗（rc={r.returncode}）: stderr={r.stderr.strip()[:300]!r} "
+                           f"stdout={r.stdout.strip()[:300]!r}")
     return r.stdout.strip()
 
 
