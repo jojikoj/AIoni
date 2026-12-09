@@ -629,7 +629,10 @@ def main() -> int:
         if not reasons:
             break
         log(f"{attempt + 1}回目の下書きは不合格（{len(reasons)}件）: {reasons[0][:120]}")
-        feedback = "\n".join(f"- {r}" for r in reasons)
+        # 前の回の理由も残して渡す。最新の理由だけ渡すと、前の回で直した点（AIの製品名など）が
+        # 次の下書きで元に戻り、また同じ理由で落ちる（2026-12-09: 1回目と3回目が同じ「ChatGPT」で不合格）。
+        lines = (feedback.splitlines() if feedback else []) + [f"- {r}" for r in reasons]
+        feedback = "\n".join(dict.fromkeys(lines))
     else:
         log("書き直しても通らなかった。今回は公開しない")
         if not args.dry_run and today.weekday() == 6:
