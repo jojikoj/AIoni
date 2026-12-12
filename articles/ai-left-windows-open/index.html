@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AIが開いた画面が残る問題と、人ができる備え · AIの鬼</title>
+  <meta name="description" content="AIに画面操作を任せたら、作業用パソコンに見覚えのないログイン画面が残り、ブラウザも終了しないように見えた。原因はAIの後片付け漏れと、AIが増やしたブラウザだった。経営者が今日確かめられることも書いた。">
+  <link rel="canonical" href="https://ai-oni.com/articles/ai-left-windows-open/">
+  <!-- Alternate languages -->
+  <link rel="alternate" hreflang="ja" href="https://ai-oni.com/articles/ai-left-windows-open/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">  <!-- OGP -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIの鬼">
+  <meta property="og:title" content="「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた · AIの鬼">
+  <meta property="og:description" content="AIに画面操作を任せたら、作業用パソコンに見覚えのないログイン画面が残り、ブラウザも終了しないように見えた。原因はAIの後片付け漏れと、AIが増やしたブラウザだった。経営者が今日確かめられることも書いた。">
+  <meta property="og:url" content="https://ai-oni.com/articles/ai-left-windows-open/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://ai-oni.com/static/img/article-ai-left-windows-open.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ai-oni.com/static/img/article-ai-left-windows-open.jpg">
+  <meta name="twitter:title" content="「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた · AIの鬼">
+  <meta name="twitter:description" content="AIに画面操作を任せたら、作業用パソコンに見覚えのないログイン画面が残り、ブラウザも終了しないように見えた。原因はAIの後片付け漏れと、AIが増やしたブラウザだった。経営者が今日確かめられることも書いた。">
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="AIの鬼"
+        href="https://ai-oni.com/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ai-oni.com/#organization","name":"AIの鬼","alternateName":["AIoni","AI-ONI"],"url":"https://ai-oni.com/","description":"株式会社TOEが自社の業務でAIを動かした記録と、ChatGPT・Perplexity・AI Overviews を実際に測った結果を公開する、中小企業のためのAI実践・実測ラボ。うまくいった話も失敗も、数字のまま。最新の研究・調査は中小企業向けに読み解き、国内外のニュースも選別して届けます。経営者・情報システム担当向け。","logo":{"@type":"ImageObject","url":"https://ai-oni.com/static/img/oni-identity.jpg"},"parentOrganization":{"@type":"Organization","name":"株式会社TOE","url":"https://gtoe.info/"},"publishingPrinciples":"https://ai-oni.com/about/","ownershipFundingInfo":"https://ai-oni.com/about/","sameAs":["https://gtoe.info/","https://note.com/jojinja"],"address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"福岡県","streetAddress":"〒810-0004 福岡県福岡市中央区渡辺通1丁目9-3 1丁目ビル203号"}},{"@type":"WebSite","@id":"https://ai-oni.com/#website","url":"https://ai-oni.com/","name":"AIの鬼","alternateName":["AIoni","AI-ONI"],"description":"株式会社TOEが自社の業務でAIを動かした記録と、ChatGPT・Perplexity・AI Overviews を実際に測った結果を公開する、中小企業のためのAI実践・実測ラボ。うまくいった話も失敗も、数字のまま。最新の研究・調査は中小企業向けに読み解き、国内外のニュースも選別して届けます。経営者・情報システム担当向け。","inLanguage":"ja-JP","publisher":{"@id":"https://ai-oni.com/#organization"},"about":[{"@type":"Thing","name":"Artificial intelligence","sameAs":"https://www.wikidata.org/wiki/Q11660"},{"@type":"Thing","name":"Machine learning","sameAs":"https://www.wikidata.org/wiki/Q2539"},{"@type":"Thing","name":"Large language model","sameAs":"https://www.wikidata.org/wiki/Q115033245"},{"@type":"Thing","name":"Generative artificial intelligence","sameAs":"https://www.wikidata.org/wiki/Q117222789"},{"@type":"Thing","name":"Deep learning","sameAs":"https://www.wikidata.org/wiki/Q197536"}],"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ai-oni.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://ai-oni.com/"},{"@type":"ListItem","position":2,"name":"実践記録","item":"https://ai-oni.com/articles/"},{"@type":"ListItem","position":3,"name":"「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた","item":"https://ai-oni.com/articles/ai-left-windows-open/"}]},{"@type":"Article","headline":"「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた","description":"開いたのは前の日のAIだった。やり方を途中で変え、開いた画面を閉じずに去っていた。同じ朝の「ブラウザが閉じない」も、AIが用途ごとにブラウザを増やしていたせいだった。","inLanguage":"ja-JP","mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-oni.com/articles/ai-left-windows-open/"},"url":"https://ai-oni.com/articles/ai-left-windows-open/","publisher":{"@id":"https://ai-oni.com/#organization"},"isAccessibleForFree":true,"author":{"@type":"Person","name":"中島高次","url":"https://ai-oni.com/about/#author","worksFor":{"@id":"https://ai-oni.com/#organization"}},"articleSection":"AI実践室","datePublished":"2026-12-09","dateModified":"2026-12-09","image":"https://ai-oni.com/static/img/article-ai-left-windows-open.jpg"}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
+        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap">
+  </noscript>
+  <link rel="icon" href="../../static/img/favicon.svg?v=61a63edb" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/css/style.css?v=61a63edb">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SNQPGVMWWW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    /* 社内からのアクセスに印を付ける。
+       GA4 の「内部トラフィックの定義」は除外したいIPを直接書く作りで、事務所の回線が
+       動的IPのため、ルーターが再起動するたびに黙って壊れる（2026-08-16 に実際に壊れ、
+       14.12.28.195 → 110.133.36.96 に変わったあと自分たちのアクセスが数字に混ざった）。
+       IPではなくブラウザ側に印を持たせれば、回線が変わっても壊れない。
+         印を付ける: 末尾に ?internal=1 を付けて一度開く
+         印を消す  : 末尾に ?internal=0 を付けて開く
+       印が付いたブラウザは traffic_type=internal を送るので、GA4 側の
+       「内部トラフィックを除外」フィルタがそのまま効く（フィルタは有効にしておくこと）。 */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('internal')) {
+          if (q.get('internal') === '0') localStorage.removeItem('toe-internal');
+          else localStorage.setItem('toe-internal', '1');
+        }
+        if (localStorage.getItem('toe-internal') === '1') {
+          gtag('set', { traffic_type: 'internal' });
+        }
+      } catch (e) {}
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-SNQPGVMWWW');
+  </script>
+  <!-- Language routing: Japanese browsers get /, everyone else gets /en/.
+       Runs before paint to avoid a flash. A manual choice always wins. -->
+  <script>
+  (function () {
+    try {
+      if (localStorage.getItem("aioni-lang")) return;        // 手動選択を尊重
+      if (sessionStorage.getItem("aioni-redirected")) return; // 1セッション1回だけ
+      var cur = "ja";
+      var nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      var want = nav.indexOf("ja") === 0 ? "ja" : "en";
+      if (want === cur) return;
+      var target = want === "ja" ? "https://ai-oni.com/articles/ai-left-windows-open/" : "";
+      if (!target) return;
+      sessionStorage.setItem("aioni-redirected", "1");
+      location.replace(target);
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body data-lang="ja">
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="side-brand" href="../../">
+      <span class="side-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="40" height="40" fill="none"><path d="M8 7.5 L8 3.5 L11.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 7.5 L24 3.5 L20.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="5.5" y="7.5" width="21" height="21" rx="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M11.5 18.5 L15 22 L21 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="side-name">AIの鬼</span>
+      <span class="side-tag">AI実践・実測ラボ</span>
+    </a>
+
+    <form class="side-search" action="../../search/" method="get" role="search">
+      <input type="search" name="q" placeholder="記事を検索"
+             aria-label="検索">
+    </form>
+
+    <nav class="side-nav">
+      <a href="../../" class="">ホーム</a>
+
+      <span class="side-navhead">実践</span>
+      <a href="../../jissen/" class="">AI実践室</a>
+      <a href="../../aeo/" class="">AEO対策室</a>
+      <a href="../../shippai/" class="">失敗の鬼</a>
+      <a href="../../shigoto/" class="">AI仕事術</a>
+      <a href="../../weekly/" class="">今週のAI</a>
+      <a href="../../naka/" class="">中の鬼</a>
+
+      <span class="side-navhead">資料</span>
+      <a href="../../news/" class="">ニュース</a>
+      <a href="../../papers/" class="">研究動向</a>
+
+      <span class="side-navsep"></span>
+      <a href="../../check/" class="">AI検索チェック</a>
+      <a href="../../contact/" class="cta ">お問い合わせ</a>
+    </nav>
+
+  </aside>
+
+  <div class="main-col">
+    <header class="mobile-bar">
+      <a class="mb-brand" href="../../">AIの鬼</a>
+      <button class="nav-toggle" aria-label="menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+<article class="article">
+  <div class="wrap article-cover">
+    <img src="../../static/img/article-ai-left-windows-open.jpg"
+         alt="「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた" loading="eager">
+  </div>
+  <header class="article-hero">
+    <div class="wrap article-hero-inner">
+<span class="pill accent">AI実践室</span>      <h1>「誰が開いた？」作業用パソコンに、見覚えのない画面が残っていた</h1>
+<p class="article-lead">開いたのは前の日のAIだった。やり方を途中で変え、開いた画面を閉じずに去っていた。同じ朝の「ブラウザが閉じない」も、AIが用途ごとにブラウザを増やしていたせいだった。</p>      <div class="article-meta">
+<span>中島高次</span><time>2026年12月9日</time>      </div>
+    </div>
+  </header>
+  <div class="wrap article-body prose">
+    <p>朝、事務所の作業用パソコンの前に座ると、AIのチャットサービスのログイン画面が開いていた。私は開いていない。うちの誰も、このパソコンでそのサービスを使っていない。思わずAIに打ち込んだ。「いま立ち上がってるこれ、誰が開いた」</p>
+<h2 id="_1">その朝は、ブラウザが閉じないところから始まった</h2>
+<p>実はその少し前から、私はこのパソコンに腹を立てていた。</p>
+<p>ブラウザ（ホームページを見るためのソフト）を終わらせようと、終了のキー操作を押した。消えた、と思ったら、すぐ後ろから同じブラウザがまた出てくる。もう一度押す。また出てくる。壊れたのかと思って、AIに「ブラウザが終わらない」と訴えた。</p>
+<p>AIが調べた答えは、壊れていない、だった。</p>
+<p>前の日、別の仕事で、AIにいくつかのサイトの入力画面を扱わせていた。そのときAIは、サイトごとにブラウザを1つずつ、3つ別々に立ち上げていた。見た目は同じブラウザでも、中身は3つの別のソフトとして動いている。終了のキー操作で閉じるのは、前に出ている1つだけだ。だから1つ閉じると、後ろにいた次の1つが前に出てくる。私の目には「閉じても閉じない」と映っていたわけだ。</p>
+<p>記録を見ると、私が押した3回で、3つとも数秒おきにちゃんと終わっていた。私は、正常に終わっていくブラウザに向かって怒っていたことになる。</p>
+<p>ついでに、もう1つ説明を受けた。このパソコンには、画面に出てこないブラウザが常に動いている。AIがホームページの画面写真を撮るために使っている、見えないブラウザだ。これは終了のキー操作の対象にならないし、閉じなくていい。言われてみれば、そういう仕組みを入れたのは私自身だった。</p>
+<h2 id="_2">見覚えのない画面の持ち主</h2>
+<p>ブラウザの件が片付いて、改めて画面を見たら、冒頭のログイン画面が目に入った、という順番だ。</p>
+<p>AIに調べさせると、開いたのは私でもなく、うちで使っている別のAIの道具でもなかった。前の日の昼に動いていた、AIの作業の1つだった。</p>
+<p>その作業は、お客さん向けの提案書づくりだった。中身は、検索対策と、AI検索対策。AI検索対策というのは、AIに質問されたときに、その会社がきちんと名前を挙げてもらえるようにする取り組みで、<a href="/articles/aeo-what-is/">AEOとは何か？ SEOと何が違い、AI検索時代に何をすればいいのか</a>に詳しく書いた。提案書に今の状態を書くには、実際にAIにいくつか質問して、どう答えるかを測るのが早い。そこで作業中のAIは、別のAIのチャット画面に15問を自動で打ち込もうとした。</p>
+<p>そのチャット画面を開いた場所がよくなかった。専用のアプリではなく、別の仕事の入力画面のために立ち上げていたブラウザの中に、新しいタブとして開いたのだ。人の仕事場の机に、自分の書類を勝手に広げたようなものだ。</p>
+<p>開いてすぐ、チャットサービスはログイン画面に切り替わり、自動の操作はそこで止まった。AIは、別の道具を使って測るやり方に切り替えた。判断としてはおかしくない。ただ、開いたログイン画面のタブは閉じずに、そのまま次へ進んだ。</p>
+<p>それが一晩残って、翌朝の私を驚かせた。</p>
+<h2 id="1">閉じたのは1枚だけ</h2>
+<p>残っていたチャット画面のタブはAIに閉じさせた。同じブラウザの中にある、別の仕事の入力画面のタブはそのまま残した。こちらは私の仕事の途中で、閉じると困る。</p>
+<p>これで画面は元に戻った。誰かがパソコンに入り込んだわけでも、勝手に何かが送られたわけでもなく、前の日のAIの開けっぱなしだった。</p>
+<p>笑えるのは、朝の二つの騒ぎがどちらも同じ形をしていたことだ。ブラウザが閉じないのも、見覚えのない画面があるのも、AIが作業の都合で画面を増やし、その数と持ち主を私が知らなかったせいだった。AIは自分の作業のために、ブラウザやタブをためらいなく増やす。しかも、やり方を変えたときに、それまでに開いたものを片付けるとは限らない。</p>
+<p>私も悪い。画面の操作をAIに任せながら、どのブラウザがどの作業のものか、どこにも書いていなかった。AIに頼んだのは提案書であって、片付けではない。片付けを頼んでいないのだから、やらなくても文句は言いにくい。</p>
+<p>AIに任せた仕事で痛い目を見た話は、<a href="/articles/ai-failure-cases-own/">AI導入で当社が実際にやらかした12件</a>にもまとめている。今回の件は、そこに足すほど大きくはないが、朝の30分は確実に溶けた。</p>
+<h2 id="3">振り返って思った3つのこと</h2>
+<p>1つ目は、AIが使うブラウザを、人が使うものと分けておけばよかった、ということだ。同じブラウザの中で人の仕事とAIの仕事のタブが並ぶと、どれを閉じてよいのか人には分からない。分けた上で、用途ごとに名前や番号が付いていれば、「これは画面写真用」「これは入力画面用」と一目で見分けがつく。</p>
+<p>2つ目は、やり方を変えたら、それまでに開いた画面を閉じるところまでが作業だ、とAIに伝えておく必要がある、ということ。言わなければやらないことがある、というのは今回よく分かった。</p>
+<p>3つ目は、誰が、いつ、何のために開いたかを、後から追える記録を残させることだ。今回は記録をたどれたから、持ち主が前の日のAIだと突き止められた。たどれなかったら、私は誰かに入り込まれたのではと、もっと長く気をもんでいたと思う。</p>
+<h2 id="_3">今日、確かめておけること</h2>
+<p>AIにパソコンの画面操作をさせている会社、あるいは制作会社やIT担当者にそういう仕組みを入れてもらった会社は、一度だけ担当者に聞いてみるといい。「AIが使うブラウザは、人が使うものと分かれていますか」「AIが開いた画面は、作業が終わったら誰が閉じることになっていますか」「見覚えのない画面が出たとき、誰が開いたかをどこで調べられますか」。</p>
+<p>3つ目に答えが返ってこないなら、そこから始めればいい。見覚えのない画面が出たとき、慌てて全部閉じる前に、持ち主を調べられるかどうかで、落ち着き方がまるで違う。</p>
+<p>それから、ブラウザが「閉じても閉じない」ときは、壊れたと決めつける前に、同じブラウザがいくつ動いているかを見てみるといい。私のように、ちゃんと閉じていくものに向かって怒らずに済む。</p>
+<p>散らかしたのはAIで、散らかしてよい場所を決めていなかったのは私だった。</p>
+<hr />
+<p>※お客さんが特定されないよう、やり取りや数字などの細部は変えて書いている。</p>
+  </div>
+  <section class="wrap section article-related">
+    <h2 class="section-title">あわせて読む</h2>
+    <div class="grid grid-articles">
+<article class="card article-card">
+  <a class="article-card-inner" href="../../articles/sns-crosspost-only-one-published/">
+<div class="card-media"><img src="../../static/img/article-sns-crosspost-only-one-published.jpg" alt="「全部のSNSに出したよな？」と聞いたら、出ていたのは一つだけだった" loading="lazy"></div>    <div class="card-body">
+<span class="pill accent">失敗の鬼</span>      <h3 class="card-title">「全部のSNSに出したよな？」と聞いたら、出ていたのは一つだけだった</h3>
+<p class="card-summary">AIに任せた毎日の動画公開は、前日分が動画サイトにしか出ていなかった。「投稿しました」の表示も当てにならない。公開の数分後に、SNSごとのプロフィールを開いて確かめるようにした。</p>      <span class="card-link">続きを読む →</span>
+    </div>
+  </a>
+</article>
+<article class="card article-card">
+  <a class="article-card-inner" href="../../articles/toe-own-visibility-10/">
+<div class="card-media"><img src="../../static/img/article-toe-own-visibility-10.jpg" alt="AI検索対策を売る会社が自社を測ったら10点だった — 同名の別サービスに説明を持っていかれていた" loading="lazy"></div>    <div class="card-body">
+<span class="pill accent">失敗の鬼</span>      <h3 class="card-title">AI検索対策を売る会社が自社を測ったら10点だった — 同名の別サービスに説明を持っていかれていた</h3>
+<p class="card-summary">自社サイトのAI可視性を測ったところ100点満点中10点、判定は「AIに認識されていません」でした。AIが根拠にしていたのは同じ名前の別サービスばかりで、当サイトは参照元に一つも入っていません。何が起きていたのか、調べて分かった原因と、その日のうちに直したことを実測値のまま公開します。</p>      <span class="card-link">続きを読む →</span>
+    </div>
+  </a>
+</article>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="cta-banner cta-dounyu">
+  <div class="cta-inner">
+    <span class="cta-eyebrow">AI導入相談</span>
+    <h2 class="cta-title">自社のどの業務からAIを入れるべきか</h2>
+    <p class="cta-body">株式会社TOEが自社で実際に動かしている仕組みをもとに、御社の業務のどこから始めるのが現実的かをご相談いただけます。売り込みはしません。</p>
+    <a class="btn btn-primary cta-action" href="../../contact/?service=dounyu&amp;utm_source=aioni&amp;utm_medium=article_cta&amp;utm_campaign=dounyu&amp;utm_content=ai-left-windows-open">無料で相談する</a>
+  </div>
+</aside>
+
+  </div>
+  <div class="wrap article-foot">
+    <a class="btn btn-ghost" href="../../articles/">← 実践記録の一覧へ戻る</a>
+  </div>
+</article>
+<aside class="toe-training-wrap" aria-label="株式会社TOEの法人向けAI研修">
+  <p class="toe-training-disclosure">PR｜運営会社TOEのAI研修</p>
+  <a class="toe-training-banner" href="https://ai-training-lp-rouge.vercel.app/?utm_source=aioni&amp;utm_medium=display&amp;utm_campaign=toe_ai_training_202610&amp;utm_content=article_banner">
+    <span class="toe-training-visual"><img class="toe-training-photo" src="../../static/img/toe-training-photo-v2.webp" alt="パソコンで提案の準備を進める社員と経営者のイメージ" width="1100" height="733" loading="lazy"><small class="toe-training-image-note">AI生成のイメージ写真</small></span>
+    <span class="toe-training-copy">
+      <span class="toe-training-brand"><img src="../../static/img/toe-training-logo.png" alt="TOE" width="573" height="200" loading="lazy"><span>法人向けAI研修</span></span>
+      <strong class="toe-training-title">見積も、提案も。<br><span>社長ひとりで抱えない。</span></strong>
+      <span class="toe-training-body">見積・提案・顧客対応を題材に、AIで下書きや情報整理を学ぶ法人研修です。</span>
+      <span class="toe-training-action">無料30分相談<span aria-hidden="true">→</span></span>
+    </span>
+    <span class="toe-training-grant">
+      <span class="toe-training-deadline">まもなく終了</span>
+      <span class="toe-training-label">助成率</span>
+      <span class="toe-training-rate"><small>最大</small><b>75</b><span>%</span></span>
+      <small class="toe-training-note">中小企業・要件あり</small>
+    </span>
+  </a>
+</aside>
+<script src="../../static/js/toe-training-banner-v3.js" defer></script>    </main>
+
+    <section class="block block-tint block-cta">
+  <div class="sec-head">
+    <span class="sec-ja">御社でもAIを使ってみませんか</span>
+  </div>
+
+  <a class="svc-main" href="../../contact/">
+    <span class="svc-main-body">
+      <span class="svc-eyebrow">まずはここから</span>
+      <span class="svc-title">御社でもAIを使ってみませんか？</span>
+      <span class="svc-desc">
+        御社の実際の業務を題材に、AIで何ができるかを一緒に考えます。
+        「ChatGPTの使い方」を教えるだけの研修ではありません。
+      </span>
+    </span>
+    <span class="svc-main-cta">AI研修・AI活用相談 →</span>
+  </a>
+
+  <div class="svc-sub">
+    <a class="svc-card" href="../../contact/">
+      <span class="svc-card-title">AI検索で自社がどう見えるか知りたい</span>
+      <span class="svc-card-desc">
+        ChatGPTやPerplexityで自社が言及されるかを実際に測ります。
+        引用を約束するものではなく、まず現状を測るサービスです。
+      </span>
+      <span class="card-link">AI検索可視性診断 →</span>
+    </a>
+    <a class="svc-card" href="../../contact/">
+      <span class="svc-card-title">Webサイトを改善したい</span>
+      <span class="svc-card-desc">
+        測った結果、サイト側に原因があった場合の改善まで対応します。
+        Web制作25年・1000案件の実績があります。
+      </span>
+      <span class="card-link">SEO・Webサイト改善 →</span>
+    </a>
+  </div>
+</section>
+
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="side-name">AIの鬼</div>
+          <p class="footer-tagline">AI実践・実測ラボ</p>
+          <p class="footer-desc">AIを自分で動かし、自分で測る。株式会社TOEの実践・実測ラボ。運用中にAI APIを使わず、無料の公開データのみで動きます。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">実践</h3>
+          <a href="../../jissen/">AI実践室</a>
+          <a href="../../aeo/">AEO対策室</a>
+          <a href="../../shippai/">失敗の鬼</a>
+          <a href="../../shigoto/">AI仕事術</a>
+          <a href="../../weekly/">今週のAI</a>
+          <a href="../../naka/">中の鬼</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">資料</h3>
+          <a href="../../news/">ニュース</a>
+          <a href="../../papers/">研究動向</a>
+          <a href="../../topics/models/">トピック</a>
+          <a href="../../search/">検索</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">運営・その他</h3>
+          <a href="../../about/">運営会社</a>
+          <a href="../../faq/">よくある質問</a>
+          <a href="../../advertise/">広告掲載</a>
+<a href="../../check/">AI検索チェック</a>          <a href="../../contact/">お問い合わせ</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">運営メディア</h3>
+          <a href="https://gtoe.info/" rel="noopener" target="_blank">株式会社TOE</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">データ提供</h3>
+          <a href="https://rss.itmedia.co.jp/rss/2.0/aiplus.xml" rel="noopener" target="_blank">ITmedia AI+</a>
+          <a href="https://openai.com/news/" rel="noopener" target="_blank">OpenAI</a>
+          <a href="https://deepmind.google/" rel="noopener" target="_blank">Google DeepMind</a>
+          <a href="https://huggingface.co/blog" rel="noopener" target="_blank">Hugging Face</a>
+          <a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AIの鬼</span>
+        <span class="footer-updated">更新: 2026-12-12 09:49 UTC</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../../static/js/main.js?v=61a63edb" defer></script>
+</body>
+</html>
