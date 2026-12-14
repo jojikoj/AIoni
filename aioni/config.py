@@ -285,6 +285,17 @@ RETIRED_SLUGS = _slug_lines("retired_slugs.txt")
 # sitemap から外す。ページ・署名・Bing はそのまま。基準はファイルの先頭に書いてある。
 GOOGLE_NOINDEX_SLUGS = _slug_lines("google_noindex_slugs.txt")
 
+# --- ai-oni.jp への引っ越し（2026-12-14） ---------------------------------------
+# AIの鬼は ai-oni.jp で作り直した（中身は作業記録で確かめられた実話の記事だけ）。
+# このサイトは消さずに Bing 用に置く。リダイレクトはしない（旧ドメインの評価を新へ持ち込まない）。
+#   MOVED_SLUGS        … ai-oni.jp に移した記事（data/moved_to_jp.txt）。全検索で noindex, nofollow にし、
+#                        記事の頭に移転先の案内を出す。sitemap からも外す（同じ記事が2か所で索引されないように）。
+#   GOOGLE_NOINDEX_ALL … ほかの全ページを Google にだけ見せない（googlebot noindex）。Bing などはそのまま。
+# 事実と合わなかった記事は data/retired_slugs.txt に足して 404 にした（12/14 の点検）。
+MOVED_SLUGS = _slug_lines("moved_to_jp.txt")
+MOVED_BASE = "https://ai-oni.jp"
+GOOGLE_NOINDEX_ALL = True
+
 # --- 記事の署名（2026-11-01 小嶋さん指示） ------------------------------------
 # 全記事の署名は「中島高次」（運営者＝株式会社TOE代表のペンネーム）。
 # front matter の author（既存は「AIの鬼 編集部」）はビルド時にこれで上書きする。

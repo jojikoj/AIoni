@@ -959,6 +959,7 @@ class Builder:
         )
         # ニュースのタイルが個別ページへ飛ぶか配信元へ飛ぶか（macros.news_tile）
         self.env.globals["news_detail_pages"] = config.NEWS_DETAIL_PAGES
+        self.env.globals["google_noindex_all"] = config.GOOGLE_NOINDEX_ALL
         self.now = datetime.now(timezone.utc)
         self.build_time = self.now.strftime("%Y-%m-%d %H:%M UTC")
         self.asset_ver = self._asset_version()
@@ -1293,6 +1294,10 @@ class Builder:
             # 2026-11-29 Google にだけ見せない記事（config.GOOGLE_NOINDEX_SLUGS）。sitemap からも外す。
             if a["slug"] in config.GOOGLE_NOINDEX_SLUGS:
                 ctx["googlebot_noindex"] = True
+                self.noindex_paths[lang].add(path)
+            # 2026-12-14 ai-oni.jp に移した記事（config.MOVED_SLUGS）。全検索で noindex, nofollow・sitemap から外す。
+            if a["slug"] in config.MOVED_SLUGS:
+                ctx["moved_to"] = f"{config.MOVED_BASE}/articles/{a['slug']}/"
                 self.noindex_paths[lang].add(path)
             # SNSに貼られたときは、その記事の写真を出す。
             if a.get("hero"):

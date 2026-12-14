@@ -22,7 +22,8 @@
      一覧の断片が検索結果に出ると読者は答えに着地できずCTRが落ち、
      薄いページの量でサイト全体の評価も薄まる。リンクは辿らせるので
      個別ページの発見性は落ちない（sitemap 側でも申告から外す）。 #}
-  {% block robots %}<meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">{% endblock %}
+  {% block robots %}{% if moved_to %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">{% if google_noindex_all and not noindex %}
+  <meta name="googlebot" content="noindex, follow">{% endif %}{% endif %}{% endblock %}
   <!-- OGP -->
   <meta property="og:type" content="{{ og_type or 'website' }}">
   <meta property="og:site_name" content="{{ site_name }}">

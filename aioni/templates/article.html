@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {# 2026-11-29 Google にだけ見せない記事は googlebot 名の noindex を足す（Bing など他の検索には出す） #}
-{% block robots %}{{ super() }}{% if googlebot_noindex %}
+{% block robots %}{{ super() }}{% if googlebot_noindex and not google_noindex_all and not moved_to %}
   <meta name="googlebot" content="noindex, follow">{% endif %}{% endblock %}
 {% from "macros.html" import service_banner, article_card %}
 {# <title> は検索結果で切られる長さ（全角32字＋サイト名）に丸めたものを使う。
@@ -32,6 +32,7 @@
     </div>
   </header>
   <div class="wrap article-body prose">
+    {% if moved_to %}<p class="moved-note" style="border:2px solid #d6246e;border-radius:10px;padding:14px 18px;background:#fff5f9;font-weight:600">この記事は、AIの鬼の新しいサイトに移りました。最新の内容は <a href="{{ moved_to }}" rel="nofollow">{{ moved_to }}</a> でお読みください。</p>{% endif %}
     {{ article.html|safe }}
   </div>
   {# 読み終えた人が次に読むもの。関連が見つからない記事には出さない
