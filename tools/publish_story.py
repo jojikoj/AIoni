@@ -51,13 +51,15 @@ sys.path.insert(0, str(ROOT / "tools"))
 import story_guard  # noqa: E402
 
 HOME = Path.home()
-ARTICLES = ROOT / "content" / "articles"
+# 2026-12-14 から公開先は ai-oni.jp（~/ai-oni-jp・GitHub Actions で公開）。ai-oni.com には出さない。
+NEW_SITE = HOME / "ai-oni-jp"
+ARTICLES = NEW_SITE / "content" / "articles"
 PRIVATE = HOME / "claude_AIR/TOEcompany/メディア事業部/案件/AIの鬼/_社外秘/週次記事"
 STATE = PRIVATE / "state.json"
 MEMOS = HOME / "claude_AIR/_会話メモ"
 PROJECTS = [HOME / "claude_AIR/TOEcompany/案件", HOME / "claude_AIR/TOEcompany/メディア事業部/案件"]
 KEIEI = HOME / "claude_AIR/TOEcompany/scripts"
-SITE = "https://ai-oni.com"
+SITE = "https://ai-oni.jp"
 NEUTRAL_CWD = HOME / ".local/state/aioni-story"
 EXAMPLE = ARTICLES / "php-emergency-closed-wrong-way.ja.md"
 
@@ -494,15 +496,13 @@ leaks か invented が1つでもあれば ok は false にしてください。"
 
 def published_articles() -> tuple[list[tuple[str, str]], set[str]]:
     """内部リンクに使える記事（サイトから外したものを除く）。"""
-    sys.path.insert(0, str(ROOT))
-    from aioni import config
+    # ai-oni.jp は、載せている記事が content/articles にあるものだけ（外した記事はファイルごと消す）。
     out = []
     for p in sorted(ARTICLES.glob("*.ja.md")):
         slug = p.name[:-len(".ja.md")]
         head = p.read_text(encoding="utf-8")[:1500]
-        tag = re.search(r"^tag:\s*(.*)$", head, re.M)
         title = re.search(r"^title:\s*(.*)$", head, re.M)
-        if not title or slug in config.RETIRED_SLUGS or (tag and tag.group(1).strip() in config.RETIRED_TAGS):
+        if not title:
             continue
         out.append((slug, title.group(1).strip()))
     return out, {s for s, _ in out}
@@ -519,17 +519,32 @@ def send_report(subject: str, body: str) -> None:
 
 
 def publish(slug: str, text: str) -> str:
-    """記事を置いて、画像・Neon・deploy まで進め、本番のURLを返す。"""
+    """記事を ai-oni.jp のリポジトリに置いて push し、本番のURLを返す。
+
+    公開は GitHub Actions（~/ai-oni-jp/.github/workflows/site.yml）が、ビルド・Pages・IndexNow まで行う。
+    写真は旧サイトの gen_flux_images.py で作れたときだけ写す。作れなければ、新サイトの
+    ビルドがコーナーのイメージ写真を当てる（壊れた画像は出ない）。
+    """
+    subprocess.run(["git", "pull", "-q", "--ff-only"], check=True, cwd=str(NEW_SITE), timeout=120)
     (ARTICLES / f"{slug}.ja.md").write_text(text, encoding="utf-8")
+    files = [f"content/articles/{slug}.ja.md"]
     try:
+        (ROOT / "content" / "articles" / f"{slug}.ja.md").write_text(text, encoding="utf-8")
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "gen_flux_images.py"), "--articles"],
                            capture_output=True, text=True, timeout=600)
         log("画像: " + next((x for x in r.stdout.splitlines()[::-1] if "===" in x), "出力なし"))
+        img = ROOT / "static" / "img" / f"article-{slug}.jpg"
+        if img.exists():
+            (NEW_SITE / "static" / "img" / img.name).write_bytes(img.read_bytes())
+            files.append(f"static/img/{img.name}")
     except Exception as e:  # noqa: BLE001
-        log(f"⚠️ カバー画像の生成に失敗（記事は既定の画像で出る）: {e}")
-    # ビルドは Neon から記事を読むので、deploy の前に同期する（feedback_aioni_articles_from_neon）
-    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_neon.py")], check=True, timeout=900)
-    subprocess.run(["./tools/deploy.sh"], check=True, cwd=str(ROOT), timeout=1800)
+        log(f"⚠️ カバー画像の生成に失敗（記事はコーナーの写真で出る）: {e}")
+    finally:
+        # 旧サイトには載せない（写真を作るためだけに置いた原稿を消す）
+        (ROOT / "content" / "articles" / f"{slug}.ja.md").unlink(missing_ok=True)
+    subprocess.run(["git", "add", *files], check=True, cwd=str(NEW_SITE), timeout=60)
+    subprocess.run(["git", "commit", "-q", "-m", f"週次記事を公開: {slug}"], check=True, cwd=str(NEW_SITE), timeout=60)
+    subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], check=True, cwd=str(NEW_SITE), timeout=300)
     url = f"{SITE}/articles/{slug}/"
     for _ in range(30):
         try:
@@ -661,7 +676,7 @@ def main() -> int:
                 f"{url}\n\n元の出来事: {event.get('topic')}\n変えた点:\n{info['changes']}\n\n"
                 f"特定の検査（{rt.get('risk')}）で挙がった細部:\n"
                 + "".join(f"- {f.get('quote')} → {f.get('why')}\n" for f in rt.get("findings", [])) + "\n"
-                f"取り下げるときは ~/AIoni/data/retired_slugs.txt に {slug} を足して tools/deploy.sh。\n\n"
+                f"取り下げるときは ~/ai-oni-jp/content/articles/{slug}.ja.md を消して push（GitHub Actions が出し直す）。\n\n"
                 f"---- 本文 ----\n{body}")
     log(f"✅ 公開: {url}")
     return 0
