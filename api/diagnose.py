@@ -12,7 +12,7 @@
 課金暴走への防御（外部サービス不要で完結させている）:
   グラウンディングは課金プロジェクトのキーで動くため、いたずら連打が実費になる。
   Cloudflare Turnstile は他社アカウントが要るので、代わりに次の3段で守る。
-    1. Origin 強制 — ai-oni.com 以外からの POST を拒否。ブラウザは
+    1. Origin 強制 — ai-oni.jp 以外からの POST を拒否。ブラウザは
        クロスオリジンPOSTで必ず Origin を送るため、curl/bot の直叩きを弾ける。
     2. IPごとのレート制限 — ウォームインスタンス内で保持する簡易スライディング窓。
     3. インスタンス単位の日次上限 — 万一すり抜けても総量で頭打ちにする。
@@ -46,7 +46,7 @@ MAX_BODY = 4000        # リクエストボディ上限（byte）。Turnstileト
 MAX_FIELD = 80         # 各入力欄の最大文字数
 
 # 本番サイト(GitHub Pages)は別オリジンなので、そこからの呼び出しだけ許可する。
-# ai-oni.com のフロントからこの Vercel Function を叩く前提。
+# ai-oni.jp のフロントからこの Vercel Function を叩く前提。
 # ローカルプレビュー（./run.sh serve = http://localhost:8765）も許可する。
 # ここを塞いでいたため、公開前に手元で確認すると必ず 403 になり、
 # 「本番は正常なのに手元では動かない」という切り分けの難しい状態になっていた。
@@ -54,12 +54,12 @@ MAX_FIELD = 80         # 各入力欄の最大文字数
 # すぎず、課金の本命の歯止めは AI Studio 側の月額上限）なので、
 # localhost を足しても防御の強さは実質変わらない。
 ALLOWED_ORIGINS = {
-    "https://ai-oni.com",
-    "https://www.ai-oni.com",
+    "https://ai-oni.jp",
+    "https://www.ai-oni.jp",
     "http://localhost:8765",
     "http://127.0.0.1:8765",
 }
-DEFAULT_ORIGIN = "https://ai-oni.com"
+DEFAULT_ORIGIN = "https://ai-oni.jp"
 
 # --- レート制限のパラメータ ---------------------------------------------
 # 実測は1回2〜3秒。人間が真面目に使うなら数回で足りるので、
